@@ -49,7 +49,7 @@ export default function AuthScreen({ onAuth, busy, error }) {
           </button>
         </p>
       </div>
-      <p className="muted small" style={{ textAlign: 'center', marginTop: 14 }}>Free, private, single-user workspace. Your data stays in your account.</p>
+      <p className="muted small" style={{ textAlign: 'center', marginTop: 14 }}>Private, single-user workspace. Your data stays in your account.</p>
     </div>
   );
 }

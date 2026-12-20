@@ -1,28 +1,23 @@
-# JobTrack — Agensi listing copy (free)
+# JobTrack — Agensi listing copy
 
-Use this copy for the Agensi listing. JobTrack has **no paid plan, no subscription, and no payment step**.
+This release is account-based: no plan selection, subscription, trial, or checkout flow.
 
 ## Name
 JobTrack — Job Application Tracker
 
 ## One-line summary
-A free, private MERN job application tracker with logins, status tracking, follow-up dates, and live dashboard stats.
+A private MERN job application tracker with logins, status tracking, follow-up dates, and live dashboard stats.
 
 ## Description
 JobTrack keeps every job opportunity in one private workspace. Add applications, set follow-up dates, update statuses from Wishlist to Offer, search and filter your pipeline, and see live dashboard stats — all in a clean React dashboard backed by Express, MongoDB, and JWT auth.
 
-Create a free account and start tracking immediately. No card, no trial timer, no subscription.
-
-## Pricing rationale
-- **Price:** Free ($0)
-- **Why free:** It is a small productivity tool for students and early-career job seekers. Free pricing removes friction and helps the first version get used and shared.
-- **No payment integration:** There is no checkout, no trial, no renewal, and no paid tier in this version.
+Create an account and start tracking immediately. There is no plan selection or billing step.
 
 ## Demo markdown
 ```markdown
 # JobTrack — Live Product
 
-JobTrack is a free hosted MERN job application tracker. No card, no subscription — just sign in and start tracking.
+JobTrack is an account-based MERN job application tracker. Sign in and start tracking.
 
 ![JobTrack dashboard](https://raw.githubusercontent.com/Lohith-karthikeya/jobtrack-mern/main/docs/screenshots/02-dashboard-with-data.png)
 
@@ -33,9 +28,9 @@ JobTrack is a free hosted MERN job application tracker. No card, no subscription
 - See live dashboard stats
 - Keep data private with email/password login and JWT sessions
 
-## Pricing
-- Free to use ($0)
-- No subscription, no payment plan
+## Access
+- Create an account in the demo
+- No plan selection, subscription, or checkout
 
 ## Links
 - Source: https://github.com/Lohith-karthikeya/jobtrack-mern
@@ -62,7 +57,7 @@ Built with React 18 (Vite), Node.js 18+, Express 4, MongoDB/Mongoose 8, bcryptjs
 ## Known limitations
 - No password reset, email verification, or OAuth yet.
 - No pagination (fine for personal job-tracking use).
-- Free-tier Render services sleep when inactive, so the first hosted request may be slow.
+- Free-tier hosting can sleep when inactive, so the first request may be slow.
 - Automated coverage is a smoke script only (no Jest/RTL suite yet).
 
 ## Assets

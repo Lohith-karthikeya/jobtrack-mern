@@ -178,19 +178,19 @@ export default function App() {
         <header className="header">
           <div className="container header-inner">
             <Logo />
-            <div className="header-meta"><span className="pill pill-live"><span className="dot" />Free to use</span></div>
+            <div className="header-meta"><span className="pill pill-live"><span className="dot" />Private workspace</span></div>
           </div>
         </header>
         <main className="container main landing-main">
           <section className="landing-hero">
             <p className="eyebrow">Job search, organized</p>
             <h1 className="hero-title">Keep every opportunity <span className="hero-accent">in sight.</span></h1>
-            <p className="hero-sub">JobTrack is a free hosted job application tracker. Log roles, track statuses, set follow-up dates, and keep your search moving — all in one private workspace.</p>
+            <p className="hero-sub">JobTrack is a hosted job application tracker. Log roles, track statuses, set follow-up dates, and keep your search moving — all in one private workspace.</p>
             <div className="landing-actions">
-              <button type="button" className="btn btn-primary" onClick={() => setShowAuth(true)}>Get started free</button>
+              <button type="button" className="btn btn-primary" onClick={() => setShowAuth(true)}>Get started</button>
               <a className="btn btn-secondary" href="https://github.com/Lohith-karthikeya/jobtrack-mern" target="_blank" rel="noreferrer noopener">View source</a>
             </div>
-            <p className="muted small">No credit card. No setup. Your data is private to your account.</p>
+            <p className="muted small">No setup. Your data is private to your account.</p>
           </section>
 
           <section className="landing-proof panel" aria-label="Product preview">
@@ -203,10 +203,6 @@ export default function App() {
             <article className="panel feature-card"><p className="panel-kicker">Private</p><h2 className="feature-title">Your workspace, your data</h2><p className="panel-sub">Secure sign-in with hashed passwords and user-scoped records.</p></article>
           </section>
 
-          <section className="panel pricing-card" aria-label="Pricing">
-            <div><p className="panel-kicker">Simple pricing</p><h2 className="panel-title" style={{ marginBottom: 6 }}>One plan. Free.</h2><p className="panel-sub">$0 forever for personal job tracking. Built for students and early-career job seekers.</p></div>
-            <div className="pricing-side"><p className="price">$0</p><p className="muted small">No card required</p><button type="button" className="btn btn-primary" onClick={() => setShowAuth(true)}>Create free account</button></div>
-          </section>
         </main>
         <footer className="footer"><div className="container footer-inner"><p><span className="footer-brand">JobTrack</span> &middot; Built by Lohith Karthikeya Taligatla</p><p className="footer-note">MongoDB, Express, React &amp; Node.js</p></div></footer>
       </div>

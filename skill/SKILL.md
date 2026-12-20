@@ -8,7 +8,7 @@ description: Use when the user asks to build, set up, run, explain, debug, exten
 This skill helps an agent deliver and operate **JobTrack** — a MERN (MongoDB, Express.js, React.js, Node.js) product for tracking job applications.
 
 ## What the product does
-- Free hosted product: landing page, sign-up/login, one free plan, private workspace
+- Account-based product: landing page, sign-up/login, private workspace, application tracking
 - Authentication: email/password with bcrypt hashing + JWT sessions
 - Create/view/update/delete job applications (user-scoped)
 - Search, filter, and sort applications
@@ -48,7 +48,7 @@ Use this skill when the user asks to:
    - Auth 401: confirm token is attached as `Authorization: Bearer <token>` and `JWT_SECRET` is set
    - Validation errors: check `server/src/models/Application.js` and controller payload
 
-## Free-tier deployment (budget $0)
+## Low-cost deployment (hosting only)
 See `docs/DEPLOY_FREE.md`. Summary:
 - Frontend: Vercel free (root `client`, Vite build)
 - API: Render free web service (root `server`, `npm start`)

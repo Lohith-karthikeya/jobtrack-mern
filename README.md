@@ -2,13 +2,13 @@
 
 A hosted, full-stack **Job Application Tracker** built with the MERN stack (MongoDB, Express.js, React.js, Node.js). JobTrack helps job seekers keep every opportunity in one private workspace — track applications, update statuses, set follow-up dates, and stay organized during a job search.
 
-> Product mode: available as a free hosted MVP (`.vercel.app` + `.onrender.com` + MongoDB Atlas free M0). See `docs/DEPLOY_FREE.md` for a $0 deployment guide.
+> Product mode: hosted account-based MVP (`.vercel.app` + `.onrender.com` + MongoDB Atlas M0). See `docs/DEPLOY_FREE.md` for a low-cost deployment guide.
 
 ## Problem it solves
 Job searching often means applying to many roles across different platforms. It's easy to lose track of where you applied, what the status is, and when to follow up. JobTrack provides a simple dashboard to log applications, filter/search them, set follow-up dates, and update progress from "Applied" to "Offer".
 
 ## Features
-- **Free hosted product:** public landing page, sign-up/login, free pricing, private workspaces
+- **Account-based product:** public landing page, sign-up/login, private workspaces
 - **Authentication:** email/password with bcrypt hashing + JWT sessions
 - **Private data:** every application is scoped to the signed-in user
 - **Create** a job application (company, role, location, type, status, applied date, next follow-up, link, notes)
@@ -50,7 +50,7 @@ jobtrack/
 │       ├── routes/         # Auth + application API routes
 │       └── server.js       # App entry point
 ├── docs/
-│   ├── DEPLOY_FREE.md      # $0 deployment guide (Vercel/Render/Atlas)
+│   ├── DEPLOY_FREE.md      # low-cost deployment guide (Vercel/Render/Atlas)
 │   └── STEP_BY_STEP_GUIDE.md
 └── README.md
 ```
@@ -137,11 +137,11 @@ The app runs at `http://localhost:5173`.
 
 ### 4. Use the app
 1. Open `http://localhost:5173`
-2. Click **Get started free** and create an account
+2. Click **Get started** and create an account
 3. Add a job application, set a follow-up date, filter/search, and quick-update status
 4. Sign out and back in to confirm your private data persists
 
-## Deploy free ($0)
+## Deploy on low-cost hosting
 See **`docs/DEPLOY_FREE.md`** for step-by-step deployment:
 - Frontend: Vercel free
 - API: Render free web service
@@ -170,7 +170,7 @@ Screenshots captured from the running local app (Vite + Express + MongoDB):
 - No password reset/email verification or OAuth yet.
 - No pagination (fine for personal use; add for large datasets).
 - Automated coverage is a smoke script only (no Jest/RTL suite yet).
-- No payment integration (product is free by design).
+- No billing or plan management is included; access is managed by account registration.
 
 ## AI Development Experience (Code0)
 **Where I used it:** In **VS Code** with the **Code0 extension** (`frigga.code0`) opened in the `jobtrack/` workspace (Code0 side panel / prompt in VS Code). I used it while working on the specific files listed in each activity below.

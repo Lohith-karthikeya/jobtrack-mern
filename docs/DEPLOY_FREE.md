@@ -1,4 +1,4 @@
-# JobTrack — Free-tier Deployment Guide (budget $0)
+# JobTrack - Low-cost Deployment Guide
 
 Goal: run a hosted, multi-user JobTrack app using only free tiers.
 
@@ -7,7 +7,7 @@ Goal: run a hosted, multi-user JobTrack app using only free tiers.
 - API: Render Web Service (Free) — https://render.com
 - Database: MongoDB Atlas (M0 Free) — https://mongodb.com/atlas
 - Domain: use the free `*.onrender.com` and `*.vercel.app` URLs
-- Payments: none ? JobTrack is free by design
+- Payments: none ? no billing flow in this release
 
 ## 1) MongoDB Atlas (free M0)
 1. Create a free Atlas account and a free M0 cluster.
@@ -24,7 +24,7 @@ Goal: run a hosted, multi-user JobTrack app using only free tiers.
    - Runtime: Node
    - Build Command: `npm install`
    - Start Command: `npm start`
-   - Plan: Free
+   - Plan: Free instance tier
 4. Environment variables:
    - `MONGODB_URI` = Atlas URI above
    - `CLIENT_ORIGIN` = your Vercel frontend URL (add after frontend deploy; can update later)
@@ -58,6 +58,6 @@ Expected: 13/13 passed (health, register, me, meta, validation, CRUD, filters, s
 
 ## Known free-tier limits
 - Render free services sleep after inactivity (cold start).
-- No custom domains on free plans (use provided `*.vercel.app` / `*.onrender.com`).
+- No custom domains on free hosting tiers (use provided `*.vercel.app` / `*.onrender.com`).
 - Atlas M0 has shared resources; fine for MVP/demo usage.
 - No email/password reset or OAuth in this MVP.
