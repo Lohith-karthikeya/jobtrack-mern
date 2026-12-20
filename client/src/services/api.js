@@ -1,10 +1,21 @@
-﻿const ENV_BASE = import.meta.env.VITE_API_URL;
+const ENV_BASE = import.meta.env.VITE_API_URL;
 const API_BASE = ENV_BASE || (import.meta.env.DEV ? '/api' : 'http://localhost:5000/api');
+const TOKEN_KEY = 'jobtrack_token';
+
+export function getToken() {
+  return localStorage.getItem(TOKEN_KEY) || '';
+}
+export function setToken(token) {
+  if (token) localStorage.setItem(TOKEN_KEY, token);
+  else localStorage.removeItem(TOKEN_KEY);
+}
 
 async function request(path, options = {}) {
+  const token = getToken();
   const res = await fetch(`${API_BASE}${path}`, {
     headers: {
       'Content-Type': 'application/json',
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...(options.headers || {}),
     },
     ...options,
@@ -25,12 +36,11 @@ async function request(path, options = {}) {
 }
 
 export const api = {
-  getMeta() {
-    return request('/applications/meta');
-  },
-  getStats() {
-    return request('/applications/stats');
-  },
+  register(payload) { return request('/auth/register', { method: 'POST', body: JSON.stringify(payload) }); },
+  login(payload) { return request('/auth/login', { method: 'POST', body: JSON.stringify(payload) }); },
+  me() { return request('/auth/me'); },
+  getMeta() { return request('/applications/meta'); },
+  getStats() { return request('/applications/stats'); },
   getApplications(params = {}) {
     const query = new URLSearchParams();
     Object.entries(params).forEach(([k, v]) => {
@@ -39,21 +49,9 @@ export const api = {
     const qs = query.toString();
     return request(`/applications${qs ? `?${qs}` : ''}`);
   },
-  createApplication(payload) {
-    return request('/applications', {
-      method: 'POST',
-      body: JSON.stringify(payload),
-    });
-  },
-  updateApplication(id, payload) {
-    return request(`/applications/${id}`, {
-      method: 'PUT',
-      body: JSON.stringify(payload),
-    });
-  },
-  deleteApplication(id) {
-    return request(`/applications/${id}`, { method: 'DELETE' });
-  },
+  createApplication(payload) { return request('/applications', { method: 'POST', body: JSON.stringify(payload) }); },
+  updateApplication(id, payload) { return request(`/applications/${id}`, { method: 'PUT', body: JSON.stringify(payload) }); },
+  deleteApplication(id) { return request(`/applications/${id}`, { method: 'DELETE' }); },
 };
 
 export default api;

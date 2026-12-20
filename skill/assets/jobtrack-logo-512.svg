@@ -1,0 +1,66 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="JobTrack logo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6F1E8"/>
+      <stop offset="100%" stop-color="#E8EFEA"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2F7A5E"/>
+      <stop offset="100%" stop-color="#1F5C45"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#1F2D26" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="418" cy="92" r="88" fill="#DCEADF" opacity="0.9"/>
+  <circle cx="86" cy="430" r="110" fill="#F1DDD5" opacity="0.75"/>
+
+  <!-- Card -->
+  <g filter="url(#shadow)">
+    <rect x="108" y="118" width="296" height="276" rx="44" fill="#FBF8F2" stroke="#D8D1C4" stroke-width="4"/>
+  </g>
+
+  <!-- Top bar -->
+  <rect x="108" y="118" width="296" height="72" rx="44" fill="#F1ECE2"/>
+  <rect x="108" y="160" width="296" height="30" fill="#F1ECE2"/>
+  <circle cx="146" cy="154" r="8" fill="#D7A79A"/>
+  <circle cx="170" cy="154" r="8" fill="#DCCB9A"/>
+  <circle cx="194" cy="154" r="8" fill="#AFC8B8"/>
+
+  <!-- Checklist rows -->
+  <g>
+    <!-- Row 1 -->
+    <rect x="146" y="214" width="40" height="40" rx="12" fill="url(#accent)"/>
+    <path d="M158 234l7 7 13-16" fill="none" stroke="#F7FAF8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="202" y="222" width="148" height="10" rx="5" fill="#D9D2C6"/>
+    <rect x="202" y="238" width="96" height="8" rx="4" fill="#E5DED1"/>
+
+    <!-- Row 2 -->
+    <rect x="146" y="276" width="40" height="40" rx="12" fill="url(#accent)"/>
+    <path d="M158 296l7 7 13-16" fill="none" stroke="#F7FAF8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="202" y="284" width="132" height="10" rx="5" fill="#D9D2C6"/>
+    <rect x="202" y="300" width="82" height="8" rx="4" fill="#E5DED1"/>
+
+    <!-- Row 3 (in progress) -->
+    <rect x="146" y="338" width="40" height="40" rx="12" fill="#EDF4EF" stroke="#9CB8A8" stroke-width="3"/>
+    <circle cx="166" cy="358" r="6" fill="#7EA992"/>
+    <rect x="202" y="346" width="118" height="10" rx="5" fill="#D9D2C6"/>
+    <rect x="202" y="362" width="72" height="8" rx="4" fill="#E5DED1"/>
+  </g>
+
+  <!-- Progress arrow / track badge -->
+  <g transform="translate(318 292)">
+    <circle cx="42" cy="42" r="46" fill="#1F5C45"/>
+    <circle cx="42" cy="42" r="46" fill="none" stroke="#DCEADF" stroke-opacity="0.25" stroke-width="2"/>
+    <path d="M24 42h28" stroke="#F4F8F6" stroke-width="5" stroke-linecap="round"/>
+    <path d="M45 31l13 11-13 11" fill="none" stroke="#F4F8F6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M22 58c8 8 20 10 31 6" fill="none" stroke="#C9DDD3" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="256" y="448" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="52" font-weight="700" fill="#22352C">JobTrack</text>
+  <text x="256" y="474" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" letter-spacing="3" fill="#6A766F">APPLICATION TRACKER</text>
+</svg>

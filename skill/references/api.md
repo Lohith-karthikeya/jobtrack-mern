@@ -1,26 +1,41 @@
-﻿# JobTrack API Reference
+# JobTrack API Reference
 
 Base URL (local): `http://localhost:5000/api`
+Base URL (hosted): `https://<your-render-service>.onrender.com/api`
+
+All `/applications` endpoints require `Authorization: Bearer <token>`, except health and auth routes.
 
 ## Health
 - `GET /health`
   - 200: `{ "success": true, "message": "JobTrack API is running", "timestamp": "..." }`
 
-## Metadata / Stats
+## Authentication
+- `POST /auth/register`
+  - Body: `{ "name": "Your Name", "email": "you@example.com", "password": "Password123!" }`
+  - 201: `{ success: true, message: "Account created", data: { user: {...}, token: "..." } }`
+- `POST /auth/login`
+  - Body: `{ "email": "you@example.com", "password": "Password123!" }`
+  - 200: `{ success: true, message: "Logged in", data: { user: {...}, token: "..." } }`
+- `GET /auth/me` (auth required)
+  - 200: `{ success: true, data: { user: {...} } }`
+
+## Metadata / Stats (auth required)
 - `GET /applications/meta`
   - Returns allowed `statuses` and `jobTypes`.
 - `GET /applications/stats`
-  - Returns `{ total, byStatus, recent }`.
+  - Returns `{ total, byStatus, recent, dueSoon }`.
 
-## Applications CRUD
+## Applications CRUD (auth required)
 - `GET /applications?status=&search=&sort=`
   - `status`: one of `Wishlist|Applied|Interview|Offer|Rejected`
   - `search`: matches company or role (case-insensitive)
-  - `sort`: `-createdAt` (default), `createdAt`, `-appliedDate`, `appliedDate`, `company`, `-company`, `status`, `-status`
+  - `sort`: `-createdAt` (default), `createdAt`, `-appliedDate`, `appliedDate`, `-nextFollowUp`, `nextFollowUp`, `company`, `-company`, `status`, `-status`
 - `GET /applications/:id`
 - `POST /applications`
 - `PUT /applications/:id`
 - `DELETE /applications/:id`
+
+Records are scoped to the authenticated user (`user: req.user._id`).
 
 ## Create/Update payload (JSON)
 ```json
@@ -31,6 +46,7 @@ Base URL (local): `http://localhost:5000/api`
   "jobType": "Internship",
   "status": "Applied",
   "appliedDate": "2026-04-10",
+  "nextFollowUp": "2026-04-17",
   "link": "https://example.com/job",
   "notes": "Referral from alumni"
 }
@@ -42,6 +58,7 @@ Base URL (local): `http://localhost:5000/api`
 - `location` optional, max 100 chars
 - `jobType` enum: `Full-time|Part-time|Internship|Contract|Remote`
 - `status` enum: `Wishlist|Applied|Interview|Offer|Rejected`
+- `nextFollowUp` optional date (send `null` or omit)
 - `link` optional, must start with `http://` or `https://`
 - `notes` optional, max 1000 chars
 
@@ -55,5 +72,7 @@ Base URL (local): `http://localhost:5000/api`
 ```
 Common cases:
 - 400 invalid payload / invalid ObjectId
+- 401 missing/invalid token
 - 404 not found / unknown route
+- 409 duplicate email
 - 500 server error

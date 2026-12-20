@@ -1,4 +1,4 @@
-﻿# JobTrack - Demo / Submission Links
+# JobTrack - Demo / Submission Links
 
 ## Public GitHub repository
 - https://github.com/Lohith-karthikeya/jobtrack-mern

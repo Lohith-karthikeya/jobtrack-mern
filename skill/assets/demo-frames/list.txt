@@ -1,0 +1,11 @@
+file '01-dashboard.png'
+duration 2.5
+file '02-form-filled.png'
+duration 3.0
+file '03-added.png'
+duration 3.0
+file '04-search.png'
+duration 2.5
+file '05-status-updated.png'
+duration 3.0
+file '05-status-updated.png'

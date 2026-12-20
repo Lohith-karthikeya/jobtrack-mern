@@ -5,6 +5,12 @@ const ALLOWED_JOB_TYPES = ['Full-time', 'Part-time', 'Internship', 'Contract', '
 
 const applicationSchema = new mongoose.Schema(
   {
+    user: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+      required: true,
+      index: true,
+    },
     company: {
       type: String,
       required: [true, 'Company name is required'],
@@ -45,6 +51,10 @@ const applicationSchema = new mongoose.Schema(
     appliedDate: {
       type: Date,
       default: Date.now,
+    },
+    nextFollowUp: {
+      type: Date,
+      default: null,
     },
     link: {
       type: String,

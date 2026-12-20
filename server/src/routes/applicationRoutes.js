@@ -9,9 +9,11 @@ const {
   getMeta,
 } = require('../controllers/applicationController');
 const { validateObjectId } = require('../middleware/validateObjectId');
+const { requireAuth } = require('../middleware/auth');
 
 const router = express.Router();
 
+router.use(requireAuth);
 router.get('/meta', getMeta);
 router.get('/stats', getStats);
 router.get('/', getApplications);
