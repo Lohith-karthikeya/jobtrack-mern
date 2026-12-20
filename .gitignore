@@ -5,3 +5,4 @@ client/.env
 client/dist
 .DS_Store
 npm-debug.log*
+jobtrack-mern-agent-skill.zip
