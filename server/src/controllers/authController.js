@@ -40,7 +40,7 @@ const login = asyncHandler(async (req, res) => {
 });
 
 const me = asyncHandler(async (req, res) => {
-  res.json({ success: true, data: { user: req.user } });
+  res.json({ success: true, data: { user: req.user.toSafeJSON() } });
 });
 
 module.exports = { register, login, me };

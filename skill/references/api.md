@@ -3,7 +3,7 @@
 Base URL (local): `http://localhost:5000/api`
 Base URL (hosted): `https://<your-render-service>.onrender.com/api`
 
-All `/applications` endpoints require `Authorization: Bearer <token>`, except health and auth routes.
+All `/applications` and `/billing` endpoints require `Authorization: Bearer <token>`, except health, auth, and Stripe webhook routes.
 
 ## Health
 - `GET /health`
@@ -18,6 +18,18 @@ All `/applications` endpoints require `Authorization: Bearer <token>`, except he
   - 200: `{ success: true, message: "Logged in", data: { user: {...}, token: "..." } }`
 - `GET /auth/me` (auth required)
   - 200: `{ success: true, data: { user: {...} } }`
+
+## Billing (auth required)
+- `GET /billing/status`
+  - Returns `{ status: 'trial'|'active'|'expired', trialDays: 10, trialEndsAt, daysRemaining, priceCents: 500, priceDisplay: '$5', paymentMode }`.
+- `POST /billing/checkout`
+  - Creates a Stripe Checkout session for a one-time $5 payment (or a demo URL when `DEMO_PAYMENTS=true` locally).
+- `POST /billing/demo-complete`
+  - Local-only demo activation; disabled when `NODE_ENV=production`.
+- `POST /billing/webhook`
+  - Stripe webhook (raw body + `stripe-signature`) for `checkout.session.completed`; activates lifetime access.
+
+New accounts receive a 10-day trial. Application routes return `403 PLAN_REQUIRED` after the trial ends until the license is active.
 
 ## Metadata / Stats (auth required)
 - `GET /applications/meta`

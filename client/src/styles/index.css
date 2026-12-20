@@ -1010,3 +1010,23 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
   .landing-grid { grid-template-columns: 1fr; }
   .pricing-side { text-align: left; }
 }
+/* Billing / trial */
+.pill-trial { background: var(--amber-soft); color: #7A5312; border: 1px solid #EBD6A8; }
+.billing-banner { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.banner-trial { background: var(--amber-soft); border: 1px solid #EBD6A8; color: #7A5312; }
+.billing-error { flex-basis: 100%; font-size: 12px; color: var(--rose); }
+.btn-outline { background: transparent; color: var(--forest); border: 1px solid var(--forest); }
+.btn-outline:hover { background: var(--forest-soft); }
+.btn-large { padding: 14px 22px; font-size: 16px; }
+.paywall-main { padding-top: 60px; padding-bottom: 80px; }
+.paywall-card { max-width: 720px; margin: 0 auto; padding: 44px; text-align: center; }
+.paywall-price-wrap { margin: 28px 0 18px; }
+.paywall-price { font-family: var(--serif); font-size: 72px; line-height: 1; font-weight: 700; color: var(--forest); }
+.paywall-list { list-style: none; padding: 0; margin: 0 auto 28px; max-width: 480px; text-align: left; display: grid; gap: 10px; }
+.paywall-list li { position: relative; padding-left: 26px; color: var(--ink-muted); font-size: 14px; }
+.paywall-list li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--forest); font-weight: 700; }
+@media (max-width: 700px) {
+  .paywall-card { padding: 28px 20px; }
+  .paywall-price { font-size: 56px; }
+  .billing-banner .btn { width: 100%; }
+}

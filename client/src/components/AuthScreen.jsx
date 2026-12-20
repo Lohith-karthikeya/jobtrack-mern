@@ -14,9 +14,13 @@ export default function AuthScreen({ onAuth, busy, error }) {
     <div className="auth-shell">
       <div className="auth-card panel">
         <p className="panel-kicker">JobTrack</p>
-        <h1 className="panel-title" style={{ marginBottom: 8 }}>{mode === 'login' ? 'Welcome back' : 'Create your account'}</h1>
+        <h1 className="panel-title" style={{ marginBottom: 8 }}>
+          {mode === 'login' ? 'Welcome back' : 'Start your free trial'}
+        </h1>
         <p className="panel-sub" style={{ marginBottom: 18 }}>
-          {mode === 'login' ? 'Sign in to access your private job tracker.' : 'Start tracking your applications in a private workspace.'}
+          {mode === 'login'
+            ? 'Sign in to access your private job tracker.'
+            : '10 days free, then a one-time $5 payment. No subscription.'}
         </p>
         {error && <div className="banner banner-error" role="alert" style={{ marginBottom: 14 }}>{error}</div>}
         <form className="form" onSubmit={submit}>
@@ -38,7 +42,7 @@ export default function AuthScreen({ onAuth, busy, error }) {
           </div>
           <div className="form-actions">
             <button className="btn btn-primary" type="submit" disabled={busy}>
-              {busy ? 'Please wait…' : mode === 'login' ? 'Sign in' : 'Create account'}
+              {busy ? 'Please wait…' : mode === 'login' ? 'Sign in' : 'Start 10-day trial'}
             </button>
           </div>
         </form>
@@ -49,7 +53,7 @@ export default function AuthScreen({ onAuth, busy, error }) {
           </button>
         </p>
       </div>
-      <p className="muted small" style={{ textAlign: 'center', marginTop: 14 }}>Free, private, single-user workspace. Your data stays in your account.</p>
+      <p className="muted small" style={{ textAlign: 'center', marginTop: 14 }}>Private, single-user workspace. Your data stays in your account.</p>
     </div>
   );
 }

@@ -12,7 +12,7 @@ const requireAuth = asyncHandler(async (req, res, next) => {
 
   try {
     const payload = jwt.verify(token, secret);
-    const user = await User.findById(payload.sub).select('_id name email');
+    const user = await User.findById(payload.sub).select('_id name email plan createdAt');
     if (!user) throw new ApiError(401, 'Invalid or expired session');
     req.user = user;
     next();

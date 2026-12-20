@@ -39,6 +39,9 @@ export const api = {
   register(payload) { return request('/auth/register', { method: 'POST', body: JSON.stringify(payload) }); },
   login(payload) { return request('/auth/login', { method: 'POST', body: JSON.stringify(payload) }); },
   me() { return request('/auth/me'); },
+  getBillingStatus() { return request('/billing/status'); },
+  createCheckout() { return request('/billing/checkout', { method: 'POST' }); },
+  completeDemoPayment() { return request('/billing/demo-complete', { method: 'POST' }); },
   getMeta() { return request('/applications/meta'); },
   getStats() { return request('/applications/stats'); },
   getApplications(params = {}) {
