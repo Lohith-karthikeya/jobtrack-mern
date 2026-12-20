@@ -290,8 +290,8 @@ export default function App() {
 
       <footer className="footer">
         <div className="container footer-inner">
-          <p><span className="footer-brand">JobTrack</span> &middot; Built with MongoDB, Express, React &amp; Node.js</p>
-          <p className="footer-note">Keep going &mdash; the right role is out there.</p>
+          <p><span className="footer-brand">JobTrack</span> &middot; Built by Lohith Karthikeya Taligatla</p>
+          <p className="footer-note">MongoDB, Express, React &amp; Node.js</p>
         </div>
       </footer>
     </div>
