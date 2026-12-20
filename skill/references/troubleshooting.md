@@ -36,24 +36,17 @@
 - `link` must start with `http://` or `https://`.
 - `status`/`jobType` must match allowed enum values (see `/api/applications/meta`).
 
-## 8) Billing / trial issues
-- New accounts start with a 10-day trial; `GET /api/billing/status` shows days remaining.
-- `403 PLAN_REQUIRED` means the trial ended. Pay $5 once via `/api/billing/checkout` to reactivate.
-- `503 Payments are not configured` means `STRIPE_SECRET_KEY` is missing on the API.
-- Stripe webhook must be configured with `STRIPE_WEBHOOK_SECRET` and `checkout.session.completed`.
-- `DEMO_PAYMENTS` must be `false` in production.
-
-## 9) Free-tier deployment (Render/Vercel/Atlas)
+## 8) Free-tier deployment (Render/Vercel/Atlas)
 - Render free services sleep after inactivity; the first request may be slow.
 - On Vercel, `VITE_API_URL` must be the full Render `/api` URL.
 - On Render, `CLIENT_ORIGIN` must be the exact Vercel domain.
 - Atlas Network Access must allow `0.0.0.0/0` for Render's dynamic IPs.
 - See `docs/DEPLOY_FREE.md`.
 
-## 10) Smoke test
+## 9) Smoke test
 With server running:
 ```bash
 cd server
 node scripts/smoke-test.mjs
 ```
-Expected: `18/18 passed` locally with `DEMO_PAYMENTS=true`.
+Expected: `14/14 passed`.

@@ -10,8 +10,8 @@
 > Note: The live demo link is a temporary Cloudflare Quick Tunnel and works only while the local app + tunnel are running on the author's machine. For a permanent demo, run locally using the README instructions.
 
 ## Pricing
-- 10-day free trial, then $5 one-time lifetime payment (no subscription)
-- Updated listing copy: `docs/AGENSI_LISTING.md`
+- Free to use ($0). No subscription, no payment plan.
+- Listing copy: `docs/AGENSI_LISTING.md`
 
 ## Screenshots (in repo)
 - docs/screenshots/01-dashboard.png

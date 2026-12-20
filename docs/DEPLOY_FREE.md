@@ -1,4 +1,4 @@
-# JobTrack - Free-tier Hosting + $5 One-Time Checkout
+# JobTrack — Free-tier Deployment Guide (budget $0)
 
 Goal: run a hosted, multi-user JobTrack app using only free tiers.
 
@@ -7,7 +7,7 @@ Goal: run a hosted, multi-user JobTrack app using only free tiers.
 - API: Render Web Service (Free) — https://render.com
 - Database: MongoDB Atlas (M0 Free) — https://mongodb.com/atlas
 - Domain: use the free `*.onrender.com` and `*.vercel.app` URLs
-- Payments: Stripe Checkout for $5 one-time lifetime access after a 10-day free trial
+- Payments: none ? JobTrack is free by design
 
 ## 1) MongoDB Atlas (free M0)
 1. Create a free Atlas account and a free M0 cluster.
@@ -31,11 +31,7 @@ Goal: run a hosted, multi-user JobTrack app using only free tiers.
    - `JWT_SECRET` = a long random string (e.g. 32+ chars)
    - `JWT_EXPIRES_IN` = `7d`
    - `NODE_ENV` = `production`
-    - `STRIPE_SECRET_KEY` = your Stripe secret key
-    - `STRIPE_WEBHOOK_SECRET` = webhook signing secret
-    - `DEMO_PAYMENTS` = `false` (never enable demo mode in production)
 5. Deploy. Note the API URL, e.g. `https://jobtrack-api.onrender.com`.
-6. In Stripe, add webhook endpoint `https://jobtrack-api.onrender.com/api/billing/webhook` and subscribe to `checkout.session.completed`.
 
 > Free Render services sleep when inactive; the first request may take a few seconds to wake.
 
@@ -49,8 +45,7 @@ Goal: run a hosted, multi-user JobTrack app using only free tiers.
 6. Go back to Render and set `CLIENT_ORIGIN` to the Vercel URL, then redeploy.
 
 ## 4) Verify
-- Open the Vercel URL -> start the 10-day trial -> add an application -> see it in the list.
-- Confirm the trial banner shows days remaining; complete a Stripe test payment and confirm the plan becomes active.
+- Open the Vercel URL -> register an account -> add an application -> see it in the list.
 - In a second browser/incognito, register a different account -> confirm private data.
 - API health: `https://<your-render-service>.onrender.com/api/health`
 
@@ -59,11 +54,10 @@ Goal: run a hosted, multi-user JobTrack app using only free tiers.
 cd server
 API_URL=https://<your-render-service>.onrender.com/api node scripts/smoke-test.mjs
 ```
-Expected: 18/18 passed locally with `DEMO_PAYMENTS=true` (health, register, trial, billing, demo activation, meta, validation, CRUD, filters, stats, auth).
+Expected: 13/13 passed (health, register, me, meta, validation, CRUD, filters, stats, auth check).
 
 ## Known free-tier limits
 - Render free services sleep after inactivity (cold start).
 - No custom domains on free plans (use provided `*.vercel.app` / `*.onrender.com`).
 - Atlas M0 has shared resources; fine for MVP/demo usage.
 - No email/password reset or OAuth in this MVP.
-- Stripe webhook must be configured for real payments to activate accounts.

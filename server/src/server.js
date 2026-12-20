@@ -1,13 +1,12 @@
-require('dotenv').config();
-
 const express = require('express');
 const cors = require('cors');
+const dotenv = require('dotenv');
 const connectDB = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
-const billingRoutes = require('./routes/billingRoutes');
 const applicationRoutes = require('./routes/applicationRoutes');
-const { stripeWebhook } = require('./controllers/billingController');
 const { notFound, errorHandler } = require('./middleware/errorHandler');
+
+dotenv.config();
 
 const app = express();
 
@@ -16,21 +15,16 @@ app.use(
   cors({
     origin: allowedOrigin,
     methods: ['GET', 'POST', 'PUT', 'DELETE'],
-    allowedHeaders: ['Content-Type', 'Authorization', 'Stripe-Signature'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
   })
 );
+app.use(express.json({ limit: '100kb' }));
 
 app.get('/api/health', (req, res) => {
   res.json({ success: true, message: 'JobTrack API is running', timestamp: new Date().toISOString() });
 });
 
-// Stripe needs the raw request body for signature verification.
-app.use('/api/billing/webhook', express.raw({ type: 'application/json' }), stripeWebhook);
-
-app.use(express.json({ limit: '100kb' }));
-
 app.use('/api/auth', authRoutes);
-app.use('/api/billing', billingRoutes);
 app.use('/api/applications', applicationRoutes);
 
 app.use(notFound);
